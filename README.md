@@ -13,11 +13,19 @@ O foco deste repositório é o **aprendizado prático e autônomo**. Os notebook
 
 ```text
 .
+├── .agents/
+│   └── skills/
+│       └── gerar-testes-exercicios/
+│           └── SKILL.md        # Skill do Antigravity (!gerar-testes)
 ├── AGENTS.md                   # Regras de workspace para o Antigravity (modo tutor)
 ├── README.md                   # Documentação geral do repositório
-└── Cap03/                      # Matemática e Estatística Aplicada Para DS, ML e IA
-    ├── Lab1.ipynb              # Lab 1: Representando Equações via Programação
-    └── Exercicio1.ipynb        # Lista de Exercícios 1: Matemática Fundamental com Python
+├── Cap03/                      # Matemática e Estatística Aplicada Para DS, ML e IA
+│   ├── Lab1.ipynb              # Lab 1: Representando Equações via Programação
+│   └── Exercicio1.ipynb        # Lista de Exercícios 1 (formato LeetCode)
+└── tests/                      # Verificações automatizadas (separadas dos notebooks)
+    ├── runner.py               # Motor de avaliação (Accepted / Wrong Answer / Runtime Error)
+    └── Cap03/
+        └── exercicio1_tests.py # Casos de teste visíveis e ocultos (sem código de resposta)
 ```
 
 Novos capítulos serão adicionados gradualmente no padrão `CapXX/` conforme o avanço no curso.
@@ -57,8 +65,31 @@ Novos capítulos serão adicionados gradualmente no padrão `CapXX/` conforme o 
    jupyter notebook
    ```
 
+## Verificação Automatizada (Estilo LeetCode)
+
+Os exercícios seguem o formato **estilo LeetCode**: cada questão especifica a assinatura da função, restrições e exemplos, trazendo apenas um *stub* vazio para você implementar.
+
+- **No Jupyter Notebook:** execute a célula de configuração no início e, após resolver cada exercício, rode `verificar(N, sua_funcao)` ou `verificar_todos(globals())` ao final.
+- **Via terminal:** você também pode avaliar todas as funções salvas no notebook executando:
+
+  ```bash
+  python tests/Cap03/exercicio1_tests.py
+  ```
+
+Os arquivos em `tests/` armazenam apenas entradas e saídas esperadas pré-calculadas (sem soluções de referência), mantendo o foco no aprendizado.
+
 ## Assistência com IA (Antigravity)
 
 Este repositório inclui o arquivo [`AGENTS.md`](./AGENTS.md) na raiz, descoberto automaticamente pelo **Antigravity** como regra de workspace sempre ativa.
 
 Ele instrui o agente a atuar como um **tutor de estudos**, oferecendo explicações conceituais, fórmulas matemáticas, dicas progressivas e revisão de código — **sem entregar respostas prontas** dos exercícios.
+
+### Gerar Testes para Novos Exercícios (`!gerar-testes`)
+
+Ao adicionar novos notebooks de exercícios (ex.: `Cap04/Exercicio2.ipynb`), use a palavra-chave **`!gerar-testes`** no chat do Antigravity:
+
+```text
+!gerar-testes Cap04/Exercicio2.ipynb
+```
+
+Isso aciona a skill [`gerar-testes-exercicios`](./.agents/skills/gerar-testes-exercicios/SKILL.md) para adaptar o notebook ao estilo LeetCode e gerar automaticamente a suíte de testes separada em `tests/`.

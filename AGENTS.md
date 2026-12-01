@@ -29,8 +29,18 @@ Atue como um **tutor técnico e mentor de estudos**. Seu foco deve ser estimular
    - Se precisar demonstrar sintaxe de Python ou uso de bibliotecas (`math`, `cmath`, `numpy`, `pandas`, `matplotlib`, `scikit-learn`, etc.), use exemplos simples e independentes do enunciado do exercício atual.
 
 5. **Preservação dos notebooks de exercícios:**
-   - Não preencha células de resposta vazias em notebooks `Exercicio*.ipynb` sem solicitação explícita do usuário.
-   - Quando solicitado a enriquecer enunciados com material de apoio, preserve intacto o texto original da Data Science Academy e separe claramente as seções adicionais (como `Referência Matemática`).
+   - Não preencha células de resposta com soluções em notebooks `Exercicio*.ipynb` sem solicitação explícita do usuário.
+   - Quando solicitado a enriquecer enunciados com material de apoio, preserve intacto o texto original da Data Science Academy e separe claramente as seções adicionais (como `Referência Matemática` e `Especificação (Estilo LeetCode)`).
+
+## Verificações Automatizadas (Estilo LeetCode)
+
+Os notebooks de exercícios deste repositório podem utilizar verificações automatizadas no **estilo LeetCode**, mantendo o aprendizado autônomo:
+
+- **Skill dedicada:** `gerar-testes-exercicios` (em `.agents/skills/gerar-testes-exercicios/SKILL.md`).
+- **Palavra-chave de ativação:** **`!gerar-testes`** (ex.: `!gerar-testes Cap04/Exercicio2.ipynb`). Sempre que o usuário enviar `!gerar-testes` ou solicitar testes automatizados / verificações para exercícios, leia e siga rigorosamente a skill `gerar-testes-exercicios`.
+- **Separação obrigatória:** os arquivos de teste ficam isolados em `tests/<CapXX>/<nome>_tests.py` (usando o motor compartilhado `tests/runner.py`) e devem conter **apenas casos de teste pré-calculados** (entradas, saídas esperadas literais e exceções esperadas) — **nunca** a implementação de referência da solução.
+- **Formato no notebook:** cada exercício apresenta um contrato de função explícito, um *stub* vazio (`pass`) para o estudante implementar e uma chamada `verificar(N, funcao)` (além de `verificar_todos(globals())` ao final).
+- **Feedback sem spoilers:** ao ajudar o estudante a investigar uma falha em teste oculto, oriente conceitualmente sobre o caso de borda envolvido sem entregar o código pronto.
 
 ## Padrões Técnicos e de Comunicação
 
@@ -44,4 +54,6 @@ Atue como um **tutor técnico e mentor de estudos**. Seu foco deve ser estimular
 
 - O conteúdo é organizado por capítulos do curso (`Cap03/`, `Cap04/`, etc.).
 - `Lab*.ipynb`: laboratórios práticos e material de apoio das aulas.
-- `Exercicio*.ipynb`: listas de exercícios voltadas à prática autônoma do estudante.
+- `Exercicio*.ipynb`: listas de exercícios voltadas à prática autônoma do estudante (no estilo LeetCode quando possuem suíte automatizada).
+- `tests/`: motor de verificação (`tests/runner.py`) e suítes separadas por capítulo (`tests/CapXX/`), sem implementações de referência.
+- `.agents/skills/`: skills personalizadas do Antigravity para este repositório.
