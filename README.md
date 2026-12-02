@@ -37,15 +37,26 @@ Novos capítulos serão adicionados gradualmente no padrão `CapXX/` conforme o 
 - Python 3.10+
 - Jupyter Notebook / JupyterLab (ou editor com suporte a notebooks, como VS Code / Antigravity IDE)
 
-### Configuração do Ambiente Local
+### Configuração do Ambiente Local (`venv`)
 
-1. Crie e ative um ambiente virtual na raiz do projeto:
+#### Por que usar uma `venv`?
+
+Um ambiente virtual (`venv`) cria uma instalação isolada do Python dentro da pasta `.venv` (já ignorada pelo `.gitignore`). Usar uma `venv` é importante porque:
+
+- **Evita conflitos de versões:** bibliotecas de Data Science e Machine Learning (`numpy`, `pandas`, `scikit-learn`, etc.) evoluem rápido; isolar o ambiente impede que este curso quebre outros projetos (ou o Python global do sistema).
+- **Reprodutibilidade:** garante que todos os pacotes instalados aqui pertencem exclusivamente ao curso da DSA.
+- **Limpeza fácil:** se algo der errado nas dependências, basta apagar a pasta `.venv` e recriá-la sem afetar o restante do computador.
+
+#### Como criar e ativar
+
+1. Crie e ative o ambiente virtual na raiz do projeto:
 
    **Windows (PowerShell):**
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
    ```
+   *(Se o PowerShell bloquear a execução de scripts, rode uma vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.)*
 
    **Linux / macOS:**
    ```bash
@@ -53,10 +64,10 @@ Novos capítulos serão adicionados gradualmente no padrão `CapXX/` conforme o 
    source .venv/bin/activate
    ```
 
-2. Instale o Jupyter e o pacote auxiliar utilizado nos notebooks da DSA:
+2. Instale o Jupyter, o `ipykernel` e o pacote auxiliar utilizado nos notebooks da DSA:
 
    ```bash
-   pip install jupyter watermark
+   python -m pip install jupyter ipykernel watermark
    ```
 
 3. Inicie o Jupyter Notebook ou abra os arquivos `.ipynb` diretamente no editor:
@@ -64,6 +75,41 @@ Novos capítulos serão adicionados gradualmente no padrão `CapXX/` conforme o 
    ```bash
    jupyter notebook
    ```
+
+#### Como saber qual `venv` está ativa agora
+
+- **No terminal:** quando a `venv` está ativa, o prompt passa a exibir o prefixo `(.venv)` no início da linha.
+- **Confirmar o caminho do Python em uso:**
+  - **Windows (PowerShell):**
+    ```powershell
+    (Get-Command python).Source
+    echo $env:VIRTUAL_ENV
+    ```
+  - **Linux / macOS:**
+    ```bash
+    which python
+    echo $VIRTUAL_ENV
+    ```
+  O caminho exibido deve apontar para dentro de `...\dsa_course_machine_lerning\.venv\...`.
+- **Dentro de um Notebook:** verifique o **Kernel** selecionado no canto superior direito do editor ou execute em uma célula:
+  ```python
+  import sys
+  print(sys.executable)
+  ```
+
+#### Como evitar esquecer de usar a `venv`
+
+1. **Configure o interpretador padrão no editor (VS Code / Antigravity IDE):**
+   - Pressione `Ctrl+Shift+P` → **`Python: Select Interpreter`** → escolha o Python dentro de `.venv`.
+   - Com isso, novos terminais integrados ativam a `.venv` automaticamente.
+2. **Use sempre `python -m pip` ao instalar pacotes:**
+   - Prefira `python -m pip install nome_pacote` em vez de apenas `pip install nome_pacote`. Isso garante que o pacote seja instalado exatamente no Python que está ativo no momento.
+3. **Selecione o kernel da `.venv` nos notebooks:**
+   - Para que a `.venv` apareça sempre como opção explícita de kernel no Jupyter, registre-a uma vez (com a `.venv` ativa):
+     ```bash
+     python -m ipykernel install --user --name=dsa-ml --display-name="Python (DSA ML .venv)"
+     ```
+   - Sempre confira se o kernel do notebook é `Python (DSA ML .venv)` (ou `.venv`) antes de rodar `!pip install` ou importar bibliotecas.
 
 ## Verificação Automatizada (Estilo LeetCode)
 
